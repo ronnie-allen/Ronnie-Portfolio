@@ -1,5 +1,5 @@
 {
-  "name": "ronnieaj-work-index",
+  "name": "mindkraft25",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -7,9 +7,7 @@
     "dev": "vite",
     "dev:api": "node server/index.js",
     "dev:all": "concurrently \"npm run dev\" \"npm run dev:api\"",
-    "validate": "node scripts/run-content-checks.mjs validate",
-    "test": "node scripts/run-content-checks.mjs test",
-    "build": "npm run validate && tsc -b && vite build",
+    "build": "tsc -b && vite build",
     "start": "node server/index.js",
     "lint": "eslint .",
     "preview": "vite preview"
@@ -34,9 +32,6 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.21.0",
-    "@fontsource/barlow-condensed": "^5.3.1",
-    "@fontsource/ibm-plex-mono": "^5.3.2",
-    "@fontsource/inter": "^5.3.2",
     "@types/react": "^19.0.10",
     "@types/react-dom": "^19.0.4",
     "@vitejs/plugin-react": "^4.3.4",
