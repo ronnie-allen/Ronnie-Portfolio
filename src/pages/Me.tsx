@@ -25,7 +25,7 @@ const PROFILE = {
   location: "Coimbatore, India",
   email: "ronnieallen2005@gmail.com",
   phone: "+919952860468",
-  portfolio: "https://ronnie-a-jeffrey.tech",
+  portfolio: "https://ronnieaj.dev",
 } as const;
 
 const SOCIALS = [
@@ -84,7 +84,7 @@ export const Me = () => {
         <meta name="robots" content="noindex, nofollow" />
         <meta property="og:title" content="Ronnie A Jeffrey | Contact Card" />
         <meta property="og:description" content="Quick access to phone, email, WhatsApp, and social links." />
-        <meta property="og:url" content="https://ronnie-a-jeffrey.tech/me" />
+        <meta property="og:url" content="https://ronnieaj.dev/me" />
         <meta property="og:type" content="profile" />
         <meta name="theme-color" content="#000000" />
       </Helmet>
