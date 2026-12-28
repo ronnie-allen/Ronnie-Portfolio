@@ -1,6 +1,6 @@
 import { useState, useMemo, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useContent } from "../context/ContentContext";
+import content from "../data/content.json";
 
 const CATEGORY_COLORS: Record<string, string> = {
   Frontend: "#EF4444",
@@ -12,7 +12,6 @@ const CATEGORY_COLORS: Record<string, string> = {
 };
 
 export const TechCarousel = () => {
-  const { content } = useContent();
   const { skills } = content;
   const [activeCategory, setActiveCategory] = useState("All");
   const scrollRef = useRef<HTMLDivElement>(null);

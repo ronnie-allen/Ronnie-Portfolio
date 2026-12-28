@@ -9,8 +9,6 @@ import { BeyondTheCode } from "./sections/BeyondTheCode";
 import { Experience } from "./sections/Experience";
 import Navbar from "./sections/Navbar";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import { ContentProvider } from "./context/ContentContext";
-import { CMS } from "./pages/CMS";
 import { Me } from "./pages/Me";
 import { NotFound } from "./pages/NotFound";
 import { ErrorBoundary } from "./components/ErrorBoundary";
@@ -70,16 +68,13 @@ function Portfolio() {
 
 function App() {
   return (
-    <ContentProvider>
-      <Router>
-        <Routes>
-          <Route path="/" element={<Portfolio />} />
-          <Route path="/me" element={<Me />} />
-          <Route path="/cms" element={<CMS />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </Router>
-    </ContentProvider>
+    <Router>
+      <Routes>
+        <Route path="/" element={<Portfolio />} />
+        <Route path="/me" element={<Me />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </Router>
   );
 }
 

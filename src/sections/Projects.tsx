@@ -1,9 +1,8 @@
 // src/sections/Projects.tsx
 import { FaGithub } from "react-icons/fa";
-import { useContent } from "../context/ContentContext";
+import content from "../data/content.json";
 
 export const Projects = () => {
-  const { content } = useContent();
   const { projects } = content;
 
   return (

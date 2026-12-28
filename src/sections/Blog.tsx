@@ -1,7 +1,6 @@
-import { useContent } from "../context/ContentContext";
+import content from "../data/content.json";
 
 export const Blog = () => {
-  const { content } = useContent();
   const { blogs } = content;
 
   return (
