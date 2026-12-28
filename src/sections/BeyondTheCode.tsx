@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FaXmark } from "react-icons/fa6";
+import { FaXmark, FaExpand } from "react-icons/fa6";
 
 interface Story {
+  id: string;
   category: string;
   title: string;
   description: string;
@@ -11,36 +12,41 @@ interface Story {
 
 const stories: Story[] = [
   {
+    id: "ai-club",
     category: "AI Club",
     title: "Leading the AI Community",
     description:
-      "As AI Club Coordinator, I organize hands-on workshops on LLMs and agentic AI—from Python fundamentals to building multi-agent prototypes together.",
+      "Organizing hands-on workshops on LLMs and agentic AI—from Python fundamentals to multi-agent prototypes.",
     photos: ["/club-1.jpg", "/club-2.jpg", "/club-3.jpg"],
   },
   {
+    id: "hackathons",
     category: "Hackathons",
-    title: "Driving Innovation Under Pressure",
+    title: "Innovation Under Pressure",
     description:
-      "Organized and evaluated AI-focused hackathons, mentoring student teams from ideation to working prototypes in under 48 hours.",
+      "Organized and evaluated AI hackathons, mentoring teams from ideation to working prototypes in 48 hours.",
     photos: ["/hackathon-1.jpg", "/hackathon-2.jpg"],
   },
   {
+    id: "music",
     category: "Music",
-    title: "Training Voices, Building Harmonies",
+    title: "Choir & Harmonies",
     description:
-      "Outside of code, I lead choir training sessions—teaching vocal arrangement, building harmonies, and preparing live performances.",
+      "Leading choir training sessions—teaching vocal arrangement, building harmonies, and live performance.",
     photos: ["/music-1.jpg", "/music-2.jpg", "/music-3.jpg", "/music-4.jpg"],
   },
   {
+    id: "recognition",
     category: "Recognition",
     title: "Milestones & Awards",
     description:
-      "Recognized across university and national events for contributions spanning AI engineering, student leadership, and the performing arts.",
+      "Recognized across university and national events for AI engineering, leadership, and the performing arts.",
     photos: ["/award-1.jpg"],
   },
 ];
 
 export const BeyondTheCode = () => {
+  const [photoIndices, setPhotoIndices] = useState<Record<string, number>>({});
   const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
 
   useEffect(() => {
@@ -54,6 +60,7 @@ export const BeyondTheCode = () => {
 
   return (
     <section className="w-full bg-panel">
+      {/* Header Bar */}
       <div className="px-6 sm:px-10 lg:px-14 py-8 border-b hairline flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div className="flex items-center gap-3">
           <span className="text-xs font-label text-mist">[Community &amp; Arts]</span>
@@ -62,61 +69,73 @@ export const BeyondTheCode = () => {
           </h2>
         </div>
         <p className="text-xs sm:text-sm text-mist">
-          AI Club leadership, hackathons, choir direction, and recognition.
+          AI Club leadership, hackathons, choir direction, and awards.
         </p>
       </div>
 
-      <div className="grid md:grid-cols-2 divide-y md:divide-y-0 hairline">
-        {stories.map((story, idx) => (
-          <motion.article
-            key={story.category}
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.35, delay: idx * 0.05 }}
-            className={`p-6 sm:p-8 lg:p-10 flex flex-col justify-between border-b hairline ${
-              idx % 2 === 0 ? "md:border-r hairline" : ""
-            }`}
-          >
-            <div
-              className={`grid gap-2.5 mb-6 ${
-                story.photos.length === 1
-                  ? "grid-cols-1"
-                  : story.photos.length === 2
-                  ? "grid-cols-2"
-                  : "grid-cols-2 sm:grid-cols-3"
-              }`}
+      {/* 4-Column Hairline-Divided Visual Mosaic */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x hairline">
+        {stories.map((story) => {
+          const currentIdx = photoIndices[story.id] ?? 0;
+          const currentPhoto = story.photos[currentIdx] ?? story.photos[0];
+
+          return (
+            <article
+              key={story.id}
+              className="p-6 flex flex-col justify-between gap-5 border-b lg:border-b-0 hairline hover:bg-white/[0.02] transition-colors"
             >
-              {story.photos.map((src) => (
-                <button
-                  key={src}
-                  type="button"
-                  onClick={() => setLightboxSrc(src)}
-                  className={`relative overflow-hidden rounded-lg bg-obsidian border hairline group cursor-pointer ${
-                    story.photos.length === 1 ? "h-52 sm:h-60" : "aspect-[4/3]"
-                  }`}
+              <div className="space-y-4">
+                <div
+                  onClick={() => setLightboxSrc(currentPhoto)}
+                  className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-obsidian border hairline cursor-pointer group"
                 >
                   <img
-                    src={src}
+                    src={currentPhoto}
                     alt={`${story.category} — ${story.title}`}
                     loading="lazy"
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                </button>
-              ))}
-            </div>
+                  <span className="absolute bottom-2.5 right-2.5 p-1.5 rounded-full bg-obsidian/75 border hairline text-[10px] text-ice opacity-80 group-hover:opacity-100 transition-opacity">
+                    <FaExpand />
+                  </span>
+                </div>
 
-            <div>
-              <span className="text-xs font-label text-mint">[{story.category}]</span>
-              <h3 className="text-lg sm:text-xl font-semibold text-ice mt-1.5 mb-2">
-                {story.title}
-              </h3>
-              <p className="text-sm text-mist leading-relaxed">{story.description}</p>
-            </div>
-          </motion.article>
-        ))}
+                <div>
+                  <span className="text-xs font-label text-mint">[{story.category}]</span>
+                  <h3 className="text-base font-semibold text-ice mt-1 mb-1.5">
+                    {story.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-mist leading-relaxed">
+                    {story.description}
+                  </p>
+                </div>
+              </div>
+
+              {story.photos.length > 1 && (
+                <div className="flex items-center gap-1.5 pt-2 border-t hairline">
+                  {story.photos.map((src, idx) => (
+                    <button
+                      key={src}
+                      type="button"
+                      onClick={() =>
+                        setPhotoIndices((prev) => ({ ...prev, [story.id]: idx }))
+                      }
+                      aria-label={`View ${story.category} photo ${idx + 1}`}
+                      className={`h-1 rounded-full transition-all ${
+                        idx === currentIdx
+                          ? "w-6 bg-cobalt"
+                          : "w-2.5 bg-white/15 hover:bg-white/35"
+                      }`}
+                    />
+                  ))}
+                </div>
+              )}
+            </article>
+          );
+        })}
       </div>
 
+      {/* Lightbox */}
       <AnimatePresence>
         {lightboxSrc && (
           <motion.div

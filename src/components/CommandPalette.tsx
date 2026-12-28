@@ -67,15 +67,6 @@ export const CommandPalette = ({ open, onClose }: CommandPaletteProps) => {
         },
       },
       {
-        id: "writing",
-        label: "Writing",
-        group: "Sections",
-        action: () => {
-          document.getElementById("writing")?.scrollIntoView({ behavior: "smooth" });
-          onClose();
-        },
-      },
-      {
         id: "contact",
         label: "Contact",
         group: "Sections",

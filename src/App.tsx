@@ -4,7 +4,6 @@ import { motion, useScroll, useSpring } from "framer-motion";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { Hero } from "./sections/Hero";
 import { Projects } from "./sections/Projects";
-import { Blog } from "./sections/Blog";
 import { Contact } from "./sections/Contact";
 import { Footer } from "./sections/Footer";
 import { TechCarousel } from "./sections/TechCarousel";
@@ -64,7 +63,6 @@ function Portfolio() {
 
   return (
     <div className="font-sans bg-obsidian deck-grid-bg text-ice min-h-screen relative overflow-x-hidden">
-      {/* Subtle Cobalt-Mint Reading Progress Hairline */}
       <motion.div
         style={{ scaleX }}
         className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-cobalt via-electric to-mint origin-left z-50"
@@ -73,7 +71,6 @@ function Portfolio() {
       <Navbar onOpenCommand={() => setCommandOpen(true)} />
       <CommandPalette open={commandOpen} onClose={() => setCommandOpen(false)} />
 
-      {/* Full-Width Edge-to-Edge Architectural Stack (No narrow container-fluid gaps) */}
       <main className="relative z-10 w-full">
         <ErrorBoundary><Hero /></ErrorBoundary>
 
@@ -95,10 +92,6 @@ function Portfolio() {
 
         <div id="beyond-code" className="scroll-mt-16 border-t hairline">
           <ErrorBoundary><BeyondTheCode /></ErrorBoundary>
-        </div>
-
-        <div id="writing" className="scroll-mt-16 border-t hairline">
-          <ErrorBoundary><Blog /></ErrorBoundary>
         </div>
 
         <div id="contact" className="scroll-mt-16 border-t hairline">

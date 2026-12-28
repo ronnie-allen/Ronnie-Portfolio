@@ -1,6 +1,12 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { FaGithub, FaArrowUpRightFromSquare, FaXmark } from "react-icons/fa6";
+import {
+  FaGithub,
+  FaArrowUpRightFromSquare,
+  FaXmark,
+  FaChevronLeft,
+  FaChevronRight,
+} from "react-icons/fa6";
 import content from "../data/content.json";
 
 interface Project {
@@ -12,8 +18,36 @@ interface Project {
 
 export const Projects = () => {
   const projects = content.projects as Project[];
-  const [viewMode, setViewMode] = useState<"visual" | "list">("visual");
+  const [viewMode, setViewMode] = useState<"carousel" | "list">("carousel");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const trackRef = useRef<HTMLDivElement>(null);
+
+  const scrollToIndex = useCallback(
+    (index: number) => {
+      const clamped = (index + projects.length) % projects.length;
+      setActiveIndex(clamped);
+      const container = trackRef.current;
+      if (!container) return;
+      const card = container.children[clamped] as HTMLElement | undefined;
+      if (card) {
+        container.scrollTo({
+          left: card.offsetLeft,
+          behavior: "smooth",
+        });
+      }
+    },
+    [projects.length]
+  );
+
+  useEffect(() => {
+    if (viewMode !== "carousel" || isPaused || selectedProject) return;
+    const timer = setInterval(() => {
+      scrollToIndex(activeIndex + 1);
+    }, 4500);
+    return () => clearInterval(timer);
+  }, [viewMode, isPaused, selectedProject, activeIndex, scrollToIndex]);
 
   useEffect(() => {
     if (!selectedProject) return;
@@ -34,91 +68,144 @@ export const Projects = () => {
             Explore Projects &amp; Builds
           </h2>
           <p className="text-sm text-ice/80 leading-relaxed">
-            AI platforms, hackathon winners, and full-stack web applications. Select any item to
+            AI platforms, hackathon winners, and full-stack web applications. Select any card to
             inspect details.
           </p>
         </div>
 
-        <div className="pt-8 mt-8 border-t hairline flex items-center justify-between gap-4">
-          <span className="text-xs text-ice/75">View Mode</span>
-          <div className="inline-flex rounded-full p-1 bg-obsidian/60 border hairline">
-            <button
-              type="button"
-              onClick={() => setViewMode("visual")}
-              className={`px-3.5 py-1 rounded-full text-xs font-medium transition-colors ${
-                viewMode === "visual"
-                  ? "bg-cobalt text-ice"
-                  : "text-mist hover:text-ice"
-              }`}
-            >
-              Visual
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewMode("list")}
-              className={`px-3.5 py-1 rounded-full text-xs font-medium transition-colors ${
-                viewMode === "list"
-                  ? "bg-cobalt text-ice"
-                  : "text-mist hover:text-ice"
-              }`}
-            >
-              By Name
-            </button>
+        <div className="pt-8 mt-8 border-t hairline space-y-4">
+          {/* Carousel Controls */}
+          {viewMode === "carousel" && (
+            <div className="flex items-center justify-between">
+              <span className="text-xs text-ice/75">
+                {String(activeIndex + 1).padStart(2, "0")} /{" "}
+                {String(projects.length).padStart(2, "0")}
+              </span>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => scrollToIndex(activeIndex - 1)}
+                  aria-label="Previous project"
+                  className="w-8 h-8 rounded-full bg-obsidian/60 hover:bg-obsidian border hairline flex items-center justify-center text-ice transition-colors"
+                >
+                  <FaChevronLeft className="text-xs" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollToIndex(activeIndex + 1)}
+                  aria-label="Next project"
+                  className="w-8 h-8 rounded-full bg-obsidian/60 hover:bg-obsidian border hairline flex items-center justify-center text-ice transition-colors"
+                >
+                  <FaChevronRight className="text-xs" />
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* View Mode Switcher */}
+          <div className="flex items-center justify-between gap-4">
+            <span className="text-xs text-ice/75">View Mode</span>
+            <div className="inline-flex rounded-full p-1 bg-obsidian/60 border hairline">
+              <button
+                type="button"
+                onClick={() => setViewMode("carousel")}
+                className={`px-3.5 py-1 rounded-full text-xs font-medium transition-colors ${
+                  viewMode === "carousel"
+                    ? "bg-cobalt text-ice"
+                    : "text-mist hover:text-ice"
+                }`}
+              >
+                Carousel
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode("list")}
+                className={`px-3.5 py-1 rounded-full text-xs font-medium transition-colors ${
+                  viewMode === "list"
+                    ? "bg-cobalt text-ice"
+                    : "text-mist hover:text-ice"
+                }`}
+              >
+                By Name
+              </button>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Right Main Architectural Project Grid */}
-      <div className="lg:col-span-8 bg-panel">
-        {viewMode === "visual" ? (
-          <div className="grid sm:grid-cols-2 divide-y sm:divide-y-0 hairline">
-            {projects.map((project, index) => (
-              <motion.article
-                key={project.name}
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true, amount: 0.1 }}
-                transition={{ duration: 0.35, delay: Math.min(index * 0.04, 0.2) }}
-                onClick={() => setSelectedProject(project)}
-                className={`group cursor-pointer p-6 sm:p-8 flex flex-col justify-between border-b hairline hover:bg-white/[0.025] transition-colors ${
-                  index % 2 === 0 ? "sm:border-r hairline" : ""
-                }`}
-              >
-                <div>
-                  {project.image && (
-                    <div className="aspect-[16/9] w-full overflow-hidden rounded-lg bg-obsidian border hairline mb-5">
-                      <img
-                        src={project.image}
-                        alt={project.name}
-                        loading="lazy"
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                      />
-                    </div>
-                  )}
+      {/* Right Main Panel: Animated Carousel or Compact List */}
+      <div
+        className="lg:col-span-8 bg-panel min-w-0 flex flex-col justify-between"
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+      >
+        {viewMode === "carousel" ? (
+          <div className="p-6 sm:p-8 lg:p-10 space-y-6">
+            <div
+              ref={trackRef}
+              className="flex gap-5 overflow-x-auto snap-x snap-mandatory scrollbar-hide pb-2"
+            >
+              {projects.map((project, index) => (
+                <motion.article
+                  key={project.name}
+                  initial={{ opacity: 0, y: 8 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.1 }}
+                  transition={{ duration: 0.35, delay: Math.min(index * 0.04, 0.2) }}
+                  onClick={() => setSelectedProject(project)}
+                  className="group cursor-pointer snap-start shrink-0 w-[85%] sm:w-[62%] lg:w-[54%] bg-obsidian/75 border hairline hover:border-cobalt/70 rounded-xl p-5 flex flex-col justify-between transition-colors"
+                >
+                  <div>
+                    {project.image && (
+                      <div className="aspect-[16/9] w-full overflow-hidden rounded-lg bg-panel border hairline mb-4">
+                        <img
+                          src={project.image}
+                          alt={project.name}
+                          loading="lazy"
+                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                        />
+                      </div>
+                    )}
 
-                  <h3 className="text-lg font-semibold text-ice group-hover:text-mint transition-colors">
-                    {project.name}
-                  </h3>
-                  <p className="text-sm text-mist leading-relaxed mt-2 line-clamp-2">
-                    {project.description}
-                  </p>
-                </div>
+                    <h3 className="text-base sm:text-lg font-semibold text-ice group-hover:text-mint transition-colors">
+                      {project.name}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-mist leading-relaxed mt-2 line-clamp-2">
+                      {project.description}
+                    </p>
+                  </div>
 
-                <div className="pt-4 mt-5 border-t hairline flex items-center justify-between text-xs">
-                  <span className="text-ice/80 group-hover:text-ice">Inspect →</span>
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    aria-label={`View ${project.name} on GitHub`}
-                    className="text-mist hover:text-ice transition-colors"
-                  >
-                    <FaGithub size={16} />
-                  </a>
-                </div>
-              </motion.article>
-            ))}
+                  <div className="pt-4 mt-4 border-t hairline flex items-center justify-between text-xs">
+                    <span className="text-ice/80 group-hover:text-ice">Inspect →</span>
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      aria-label={`View ${project.name} on GitHub`}
+                      className="text-mist hover:text-ice transition-colors"
+                    >
+                      <FaGithub size={15} />
+                    </a>
+                  </div>
+                </motion.article>
+              ))}
+            </div>
+
+            {/* Subtle Progress Dots */}
+            <div className="flex items-center gap-1.5">
+              {projects.map((p, idx) => (
+                <button
+                  key={p.name}
+                  type="button"
+                  onClick={() => scrollToIndex(idx)}
+                  aria-label={`Jump to ${p.name}`}
+                  className={`h-1 rounded-full transition-all duration-300 ${
+                    idx === activeIndex ? "w-8 bg-cobalt" : "w-3 bg-white/15 hover:bg-white/30"
+                  }`}
+                />
+              ))}
+            </div>
           </div>
         ) : (
           <div className="divide-y hairline">
@@ -126,13 +213,11 @@ export const Projects = () => {
               <div
                 key={project.name}
                 onClick={() => setSelectedProject(project)}
-                className="p-5 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-white/[0.025] cursor-pointer transition-colors"
+                className="p-4 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-white/[0.025] cursor-pointer transition-colors"
               >
                 <div className="min-w-0 flex-1">
-                  <h3 className="text-base font-medium text-ice">{project.name}</h3>
-                  <p className="text-xs sm:text-sm text-mist line-clamp-1 mt-0.5">
-                    {project.description}
-                  </p>
+                  <h3 className="text-sm sm:text-base font-medium text-ice">{project.name}</h3>
+                  <p className="text-xs text-mist line-clamp-1 mt-0.5">{project.description}</p>
                 </div>
                 <div className="flex items-center gap-4 shrink-0 text-xs">
                   <span className="text-mist hover:text-ice">Details</span>
