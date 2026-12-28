@@ -1,88 +1,134 @@
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
-import { Typewriter } from "react-simple-typewriter";
-import { FaCode, FaMobileAlt, FaRobot, FaBrain, FaMusic } from "react-icons/fa";
+import { FaArrowRight } from "react-icons/fa6";
 import RonPic from "../assets/ra1.png";
 
 export const Hero = () => {
   return (
     <>
-    <Helmet>
-      <title>Ronnie A Jeffrey - Full-Stack Developer & AI Enthusiast</title>
-      <meta name="description" content="AI & Data Science student building intelligent apps, winning hackathons, and mentoring the next generation of builders. Explore projects in ML, agentic AI, and full-stack development." />
-    </Helmet>
-    <section className="relative text-white h-screen w-full overflow-hidden flex flex-col justify-between">
-      {/* Bible Verse */}
-      <div className="absolute top-10 sm:top-20 left-1/2 transform -translate-x-1/2 z-50 font-mono font-semibold text-xs sm:text-sm md:text-base text-center sm:text-left md:text-center px-4 sm:px-6 md:px-8 w-full">
-        “Commit your work to the Lord, and your plans will be established.” –
-        Proverbs 16:3
-      </div>
-      {/* Main Content */}
-      <div className="flex flex-col md:flex-row items-center justify-center flex-grow px-6 z-10 mt-16 sm:mt-20 md:mt-0">
-        {/* Right Image - 40% */}
-        <div className="md:w-2/5 w-full relative flex justify-center items-center mb-10 md:mb-0">
-          {/* Animated background shape */}
-          <motion.div
-            initial={{ scale: 0 }}
-            animate={{ scale: 1.8 }}
-            transition={{ duration: 1.5, type: "spring" }}
-            className="absolute w-[240px] sm:w-[300px] md:w-[340px] h-[240px] sm:h-[300px] md:h-[340px] bg-gradient-to-r from-red-500 via-blue-400 to-black opacity-30 rounded-full blur-2xl z-0"
-          />
+      <Helmet>
+        <title>Ronnie A Jeffrey - Full-Stack Developer & AI Enthusiast</title>
+        <meta
+          name="description"
+          content="AI & Data Science student building intelligent apps, winning hackathons, and mentoring the next generation of builders. Explore projects in ML, agentic AI, and full-stack development."
+        />
+      </Helmet>
 
-          {/* Developer Image with glow outline */}
-          <img
-            src={RonPic}
-            alt="Ronnie A Jeffrey"
-            className="relative z-10 h-auto max-w-[90%] sm:max-w-[95%] md:max-w-[100%] object-contain drop-shadow-[0_0_25px_rgba(255,255,255,0.3)]"
-          />
+      <section className="w-full grid grid-cols-1 lg:grid-cols-12 min-h-[calc(100vh-4rem)]">
+        {/* Left Main Aurora Panel */}
+        <div className="lg:col-span-8 aurora-panel p-6 sm:p-10 lg:p-14 flex flex-col justify-between relative overflow-hidden">
+          <div className="space-y-6 max-w-2xl">
+            <motion.span
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.45 }}
+              className="inline-block text-xs font-label text-mist tracking-wide"
+            >
+              [AI &amp; Full-Stack Engineering]
+            </motion.span>
+
+            <motion.h1
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.03em] text-ice leading-[1.06]"
+            >
+              Ronnie A Jeffrey — Building Intelligent Systems &amp; Web Products
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.08 }}
+              className="text-sm sm:text-base text-ice/80 leading-relaxed max-w-xl"
+            >
+              B.Tech AI &amp; Data Science student in Coimbatore crafting multi-agent AI workflows,
+              production TypeScript backends, and cross-platform mobile apps.
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.15 }}
+              className="flex flex-wrap items-center gap-4 pt-2"
+            >
+              <a
+                href="#projects"
+                className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-cobalt hover:bg-electric text-ice text-sm font-medium transition-colors"
+              >
+                <span>Explore Projects</span>
+                <FaArrowRight className="text-xs" />
+              </a>
+              <a
+                href="#contact"
+                className="inline-flex items-center px-5 py-2.5 rounded-full border hairline bg-obsidian/40 hover:bg-obsidian/70 text-ice text-sm font-medium transition-colors"
+              >
+                Get in Touch
+              </a>
+            </motion.div>
+          </div>
+
+          {/* Bottom Architectural Proof Row */}
+          <div className="pt-10 mt-10 border-t hairline flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+            <div className="space-y-1">
+              <span className="inline-block px-3 py-1 rounded-full bg-cobalt/80 text-ice text-xs font-medium">
+                2026
+              </span>
+              <p className="text-xs text-ice/75 max-w-xs pt-1">
+                Currently AI Intern at SISA Information Security, Bangalore.
+              </p>
+            </div>
+
+            <div className="glass-tile rounded-xl px-5 py-4 flex items-center gap-5 self-start sm:self-auto">
+              <div>
+                <p className="text-2xl sm:text-3xl font-semibold tracking-tight text-ice">
+                  1st Place
+                </p>
+                <p className="text-xs text-mist">Intel OneAPI Hackathon</p>
+              </div>
+              <div className="h-8 w-px bg-white/15" />
+              <div>
+                <p className="text-2xl sm:text-3xl font-semibold tracking-tight text-ice">
+                  5 Roles
+                </p>
+                <p className="text-xs text-mist">AI &amp; Full-Stack Internships</p>
+              </div>
+            </div>
+          </div>
         </div>
 
-        {/* Left Content - 60% */}
-        <div className="md:w-3/5 w-full text-left space-y-6 mx-4">
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold font-inter text-center sm:text-left">
-            Hi, I'm{" "}
-            <span className="bg-gradient-to-r from-[#6dd5ed] via-[#2193b0] to-[#ffffff] text-transparent bg-clip-text">
-              Ronnie A Jeffrey
-            </span>
-          </h1>
-
-          <div className="text-[#5ddcff] font-semibold text-lg sm:text-xl md:text-2xl flex items-center gap-2 justify-center sm:justify-start">
-            <span>
-              <Typewriter
-                words={[
-                  "Full-stack Developer",
-                  "Mobile App Developer",
-                  "AI Enthusiast",
-                  "ML Explorer",
-                  "Singer & Musician",
-                ]}
-                loop
-                cursor
-                cursorStyle="|"
-                typeSpeed={60}
-                deleteSpeed={40}
-              />
+        {/* Right Portrait Column */}
+        <div className="lg:col-span-4 border-t lg:border-t-0 lg:border-l hairline bg-panel flex flex-col justify-between p-6 sm:p-8">
+          <div className="flex items-center justify-between text-xs text-mist mb-4">
+            <span>[Portrait]</span>
+            <span className="inline-flex items-center gap-1.5 text-mint">
+              <span className="w-1.5 h-1.5 rounded-full bg-mint" />
+              Available
             </span>
           </div>
 
-          <div className="flex gap-4 text-[#f02d5a] text-lg sm:text-xl justify-center sm:justify-start">
-            <FaCode title="Full-stack" />
-            <FaMobileAlt title="Mobile Apps" />
-            <FaRobot title="AI" />
-            <FaBrain title="ML" />
-            <FaMusic title="Music" />
+          <div className="relative flex-grow min-h-[300px] sm:min-h-[380px] rounded-xl overflow-hidden bg-obsidian border hairline">
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(36,71,255,0.28),transparent_68%)]"
+            />
+            <img
+              src={RonPic}
+              alt="Ronnie A Jeffrey"
+              className="relative z-10 w-full h-full object-cover object-top saturate-[0.88] contrast-[1.04]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-obsidian via-obsidian/70 to-transparent z-20"
+            />
           </div>
 
-          <p className="text-gray-300 leading-relaxed max-w-xl text-base sm:text-lg font-light text-center sm:text-left">
-            I craft code with creativity—building smart, scalable apps by day,
-            and composing melodies by night. Whether it's writing elegant
-            full-stack solutions or performing live on stage, I bring the same
-            passion and precision. I believe in blending logic with
-            emotion—because great tech, like great music, moves people.
-          </p>
+          <div className="pt-4 mt-4 border-t hairline flex items-center justify-between text-xs text-mist">
+            <span>Coimbatore, IN</span>
+            <span>B.Tech AI &amp; Data Science</span>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
     </>
   );
 };

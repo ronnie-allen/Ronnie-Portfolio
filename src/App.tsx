@@ -1,3 +1,7 @@
+import { useEffect, useState } from "react";
+import Lenis from "lenis";
+import { motion, useScroll, useSpring } from "framer-motion";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { Hero } from "./sections/Hero";
 import { Projects } from "./sections/Projects";
 import { Blog } from "./sections/Blog";
@@ -8,59 +12,102 @@ import { About } from "./sections/About";
 import { BeyondTheCode } from "./sections/BeyondTheCode";
 import { Experience } from "./sections/Experience";
 import Navbar from "./sections/Navbar";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { CommandPalette } from "./components/CommandPalette";
 import { Me } from "./pages/Me";
 import { NotFound } from "./pages/NotFound";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 
 function Portfolio() {
+  const [commandOpen, setCommandOpen] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 140,
+    damping: 26,
+    restDelta: 0.001,
+  });
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReducedMotion) return;
+
+    const lenis = new Lenis({
+      duration: 1.05,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+    });
+
+    let rafId = 0;
+    const raf = (time: number) => {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    };
+    rafId = requestAnimationFrame(raf);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+    };
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setCommandOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
   return (
-    <div className="font-inter">
-      {/* Main Container */}
-      <div className="relative h-full w-full bg-black overflow-x-hidden">
-        {/* Background Gradient and Shapes */}
-        <div className="absolute bottom-0 left-0 right-0 top-0 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:14px_24px] z-0"></div>
-        <div className="absolute left-0 right-0 top-[-10%] h-[1000px] w-[1000px] rounded-full bg-[radial-gradient(circle_400px_at_50%_300px,#fbfbfb36,#000)] z-0"></div>
+    <div className="font-sans bg-obsidian deck-grid-bg text-ice min-h-screen relative overflow-x-hidden">
+      {/* Subtle Cobalt-Mint Reading Progress Hairline */}
+      <motion.div
+        style={{ scaleX }}
+        className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-cobalt via-electric to-mint origin-left z-50"
+      />
 
-        {/* Navbar */}
-        <Navbar />
+      <Navbar onOpenCommand={() => setCommandOpen(true)} />
+      <CommandPalette open={commandOpen} onClose={() => setCommandOpen(false)} />
 
-        {/* Main Sections with Spacing */}
-        <div className="z-10 relative mt-20 md:mt-0">
-          <ErrorBoundary><Hero /></ErrorBoundary>
-        </div>
+      {/* Full-Width Edge-to-Edge Architectural Stack (No narrow container-fluid gaps) */}
+      <main className="relative z-10 w-full">
+        <ErrorBoundary><Hero /></ErrorBoundary>
 
-        <div className="z-10 relative mt-10 md:mt-20">
-          <ErrorBoundary><TechCarousel /></ErrorBoundary>
-        </div>
-
-        <div className="z-10 relative mt-10 md:mt-20" id="about">
+        <div id="about" className="scroll-mt-16 border-t hairline">
           <ErrorBoundary><About /></ErrorBoundary>
         </div>
 
-        <div className="z-10 relative mt-10 md:mt-20">
-          <ErrorBoundary><BeyondTheCode /></ErrorBoundary>
-        </div>
-
-        <div className="z-10 relative mt-10 md:mt-20">
-          <ErrorBoundary><Experience /></ErrorBoundary>
-        </div>
-
-        <div className="z-10 relative mt-10 md:mt-20" id="projects">
+        <div id="projects" className="scroll-mt-16 border-t hairline">
           <ErrorBoundary><Projects /></ErrorBoundary>
         </div>
 
-        <div className="z-10 relative mt-10 md:mt-20">
+        <div id="experience" className="scroll-mt-16 border-t hairline">
+          <ErrorBoundary><Experience /></ErrorBoundary>
+        </div>
+
+        <div id="skills" className="scroll-mt-16 border-t hairline">
+          <ErrorBoundary><TechCarousel /></ErrorBoundary>
+        </div>
+
+        <div id="beyond-code" className="scroll-mt-16 border-t hairline">
+          <ErrorBoundary><BeyondTheCode /></ErrorBoundary>
+        </div>
+
+        <div id="writing" className="scroll-mt-16 border-t hairline">
           <ErrorBoundary><Blog /></ErrorBoundary>
         </div>
 
-        <div className="z-10 relative mt-10 md:mt-20" id="contact">
+        <div id="contact" className="scroll-mt-16 border-t hairline">
           <ErrorBoundary><Contact /></ErrorBoundary>
         </div>
+      </main>
 
-        <div className="z-10 relative mt-10 md:mt-20">
-          <ErrorBoundary><Footer /></ErrorBoundary>
-        </div>
+      <div className="relative z-10 border-t hairline">
+        <ErrorBoundary><Footer /></ErrorBoundary>
       </div>
     </div>
   );

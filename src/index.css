@@ -1,14 +1,48 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-.root{
-    font-family: 'Inter', sans-serif;
-}
-/* In your CSS file, like index.css or App.css */
-html {
-    scroll-behavior: smooth;
+@layer base {
+  html {
+    background-color: #07090E;
+    color: #F8FAFC;
   }
-  
+
+  body {
+    font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+    background-color: #07090E;
+    color: #F8FAFC;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Architectural 1px grid backdrop matching the Deck Supply aesthetic */
+.deck-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+
+/* Cobalt-to-Mint Aurora Sweep */
+.aurora-panel {
+  background:
+    radial-gradient(circle at 82% 18%, rgba(122, 234, 214, 0.32) 0%, rgba(36, 71, 255, 0.42) 34%, rgba(11, 14, 22, 0.96) 72%),
+    #080B12;
+}
+
+.aurora-sidebar {
+  background:
+    linear-gradient(160deg, rgba(36, 71, 255, 0.52) 0%, rgba(122, 234, 214, 0.22) 55%, rgba(11, 14, 22, 0.92) 100%);
+}
+
+.glass-tile {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(10px);
+}
+
+.hairline {
+  border-color: rgba(255, 255, 255, 0.09);
+}

@@ -220,7 +220,7 @@
     },
     {
       "name": "Water Potability Prediction with Ensemble Learning",
-      "description": "A simple weather forecasting application built with React. Displays current weather data using an API and shows a 7-day forecast with hourly intervals.",
+      "description": "An ensemble machine learning backend that predicts whether water is safe for consumption from physicochemical metrics such as pH, hardness, solids, and turbidity.",
       "image": "/potability.png",
       "githubUrl": "https://github.com/ronnie-allen/Water-Predictor-Backend"
     },

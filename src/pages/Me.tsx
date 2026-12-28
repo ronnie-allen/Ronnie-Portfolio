@@ -17,6 +17,8 @@ import {
 } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import { SiHuggingface } from "react-icons/si";
+import { Link } from "react-router-dom";
+
 const ProfileImg = "/RA-Profile.png";
 
 const PROFILE = {
@@ -29,16 +31,16 @@ const PROFILE = {
 } as const;
 
 const SOCIALS = [
-  { href: "https://www.linkedin.com/in/ronnie-a-jeffrey/", icon: FaLinkedin, label: "LinkedIn", color: "hover:text-[#0077b5]" },
-  { href: "https://github.com/ronnie-allen", icon: FaGithub, label: "GitHub", color: "hover:text-white" },
-  { href: "https://x.com/Ronnie_Allen_J", icon: FaXTwitter, label: "X", color: "hover:text-white" },
-  { href: "https://huggingface.co/Ronnie-Allen", icon: SiHuggingface, label: "HuggingFace", color: "hover:text-[#FFD21E]" },
-  { href: "https://medium.com/@ronnieallen2005", icon: FaMedium, label: "Medium", color: "hover:text-[#00ab6c]" },
-  { href: "https://www.instagram.com/ronnie_allen_jeffrey?igsh=MWd1aHY3amk4YmxpMg==", icon: FaInstagram, label: "Instagram", color: "hover:text-pink-500" },
-  { href: "https://facebook.com/ronnie-allen", icon: FaFacebook, label: "Facebook", color: "hover:text-blue-600" },
-  { href: "https://wa.me/919952860468", icon: FaWhatsapp, label: "WhatsApp", color: "hover:text-green-500" },
-  { href: "https://discord.gg/ronnieallen6456", icon: FaDiscord, label: "Discord", color: "hover:text-indigo-500" },
-  { href: "https://t.me/jeffronall", icon: FaTelegram, label: "Telegram", color: "hover:text-sky-400" },
+  { href: "https://www.linkedin.com/in/ronnie-a-jeffrey/", icon: FaLinkedin, label: "LinkedIn" },
+  { href: "https://github.com/ronnie-allen", icon: FaGithub, label: "GitHub" },
+  { href: "https://x.com/Ronnie_Allen_J", icon: FaXTwitter, label: "X" },
+  { href: "https://huggingface.co/Ronnie-Allen", icon: SiHuggingface, label: "HuggingFace" },
+  { href: "https://medium.com/@ronnieallen2005", icon: FaMedium, label: "Medium" },
+  { href: "https://www.instagram.com/ronnie_allen_jeffrey?igsh=MWd1aHY3amk4YmxpMg==", icon: FaInstagram, label: "Instagram" },
+  { href: "https://facebook.com/ronnie-allen", icon: FaFacebook, label: "Facebook" },
+  { href: "https://wa.me/919952860468", icon: FaWhatsapp, label: "WhatsApp" },
+  { href: "https://discord.gg/ronnieallen6456", icon: FaDiscord, label: "Discord" },
+  { href: "https://t.me/jeffronall", icon: FaTelegram, label: "Telegram" },
 ];
 
 function generateVCard(): string {
@@ -66,146 +68,106 @@ function downloadVCard() {
   URL.revokeObjectURL(url);
 }
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { delay: i * 0.08, duration: 0.5, ease: "easeOut" },
-  }),
-};
-
 export const Me = () => {
   return (
-    <div className="min-h-screen bg-black text-white flex flex-col items-center font-inter">
+    <div className="min-h-screen bg-obsidian deck-grid-bg text-ice flex flex-col items-center font-sans relative overflow-x-hidden">
       <Helmet>
         <title>Ronnie A Jeffrey | Contact Card</title>
-        <meta name="description" content="Connect with Ronnie A Jeffrey — AI Engineer & Full-Stack Developer. Quick access to phone, email, WhatsApp, and social links." />
+        <meta
+          name="description"
+          content="Connect with Ronnie A Jeffrey — AI Engineer & Full-Stack Developer. Quick access to phone, email, WhatsApp, and social links."
+        />
         <meta name="robots" content="noindex, nofollow" />
-        <meta property="og:title" content="Ronnie A Jeffrey | Contact Card" />
-        <meta property="og:description" content="Quick access to phone, email, WhatsApp, and social links." />
-        <meta property="og:url" content="https://ronnieaj.dev/me" />
-        <meta property="og:type" content="profile" />
-        <meta name="theme-color" content="#000000" />
+        <meta name="theme-color" content="#07090E" />
       </Helmet>
 
-      {/* Gradient glow */}
-      <div className="fixed inset-0 pointer-events-none z-0">
-        <div className="absolute top-[-20%] left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full bg-[radial-gradient(circle_300px_at_50%_30%,#fbfbfb18,#000)]" />
-      </div>
+      <div className="w-full max-w-md mx-auto px-5 py-10 flex flex-col items-center gap-7">
+        <div className="w-full flex justify-start">
+          <Link to="/" className="text-xs text-mist hover:text-ice transition-colors">
+            ← Portfolio
+          </Link>
+        </div>
 
-      <div className="relative z-10 w-full max-w-md mx-auto px-5 py-10 flex flex-col items-center gap-8">
-        {/* Profile */}
         <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          animate="visible"
-          custom={0}
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
           className="flex flex-col items-center gap-4"
         >
-          <div className="w-28 h-28 rounded-full overflow-hidden border-2 border-red-500/60 shadow-[0_0_24px_rgba(239,68,68,0.25)]">
-            <img
-              src={ProfileImg}
-              alt={PROFILE.name}
-              className="w-full h-full object-cover"
-            />
+          <div className="w-24 h-24 rounded-full overflow-hidden border border-white/20">
+            <img src={ProfileImg} alt={PROFILE.name} className="w-full h-full object-cover" />
           </div>
           <div className="text-center">
-            <h1 className="text-2xl font-bold tracking-tight">{PROFILE.name}</h1>
-            <p className="text-sm text-gray-400 mt-1">{PROFILE.title}</p>
-            <p className="text-xs text-gray-500 mt-1">{PROFILE.location}</p>
+            <h1 className="text-2xl font-semibold tracking-tight text-ice">{PROFILE.name}</h1>
+            <p className="text-sm text-mist mt-1">{PROFILE.title}</p>
+            <p className="text-xs text-mist/70 mt-0.5">{PROFILE.location}</p>
           </div>
         </motion.div>
 
-        {/* Quick Actions */}
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          animate="visible"
-          custom={1}
-          className="w-full grid grid-cols-2 gap-3"
-        >
+        <div className="w-full grid grid-cols-2 gap-3">
           <a
             href={`tel:${PROFILE.phone}`}
-            className="flex items-center justify-center gap-2 bg-white/5 hover:bg-green-600/20 border border-white/10 hover:border-green-500/40 rounded-xl py-3.5 text-sm font-medium transition active:scale-95"
+            className="bg-panel border hairline hover:border-white/25 flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-medium text-ice transition"
           >
-            <FaPhoneAlt className="text-green-400" />
+            <FaPhoneAlt className="text-mint text-xs" />
             <span>Call</span>
           </a>
           <a
-            href={`https://wa.me/919952860468?text=Hi%20Ronnie!`}
+            href="https://wa.me/919952860468?text=Hi%20Ronnie!"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 bg-white/5 hover:bg-green-600/20 border border-white/10 hover:border-green-500/40 rounded-xl py-3.5 text-sm font-medium transition active:scale-95"
+            className="bg-panel border hairline hover:border-white/25 flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-medium text-ice transition"
           >
-            <FaWhatsapp className="text-green-400" />
+            <FaWhatsapp className="text-mint" />
             <span>WhatsApp</span>
           </a>
           <a
             href={`mailto:${PROFILE.email}?subject=Nice%20to%20meet%20you!&body=Hi%20Ronnie,`}
-            className="flex items-center justify-center gap-2 bg-white/5 hover:bg-red-600/20 border border-white/10 hover:border-red-500/40 rounded-xl py-3.5 text-sm font-medium transition active:scale-95"
+            className="bg-panel border hairline hover:border-white/25 flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-medium text-ice transition"
           >
-            <FaEnvelope className="text-red-400" />
+            <FaEnvelope className="text-electric" />
             <span>Email</span>
           </a>
           <button
+            type="button"
             onClick={downloadVCard}
-            className="flex items-center justify-center gap-2 bg-white/5 hover:bg-red-600/20 border border-white/10 hover:border-red-500/40 rounded-xl py-3.5 text-sm font-medium transition active:scale-95 cursor-pointer"
+            className="bg-cobalt hover:bg-electric text-ice flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-medium transition cursor-pointer"
           >
-            <FaDownload className="text-red-400" />
+            <FaDownload className="text-xs" />
             <span>Save Contact</span>
           </button>
-        </motion.div>
+        </div>
 
-        {/* Social Links */}
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          animate="visible"
-          custom={2}
-          className="w-full"
-        >
-          <h2 className="text-xs font-semibold text-gray-500 uppercase tracking-widest text-center mb-3">
-            Socials
-          </h2>
-          <div className="grid grid-cols-5 gap-2">
-            {SOCIALS.map(({ href, icon: Icon, label, color }) => (
+        <div className="w-full bg-panel border hairline rounded-2xl p-5">
+          <h2 className="text-xs font-label text-mist text-center mb-4">[Socials]</h2>
+          <div className="grid grid-cols-5 gap-2.5">
+            {SOCIALS.map(({ href, icon: Icon, label }) => (
               <a
                 key={label}
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={label}
-                className={`flex items-center justify-center p-3 bg-white/5 rounded-lg text-gray-400 transition-all hover:bg-white/10 hover:-translate-y-0.5 ${color}`}
+                className="flex items-center justify-center p-3 bg-obsidian border hairline rounded-lg text-mist hover:text-mint hover:border-white/25 transition"
               >
-                <Icon className="text-lg" />
+                <Icon className="text-base" />
               </a>
             ))}
           </div>
-        </motion.div>
+        </div>
 
-        {/* QR Code */}
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          animate="visible"
-          custom={3}
-          className="flex flex-col items-center gap-3"
-        >
-          <h2 className="text-xs font-semibold text-gray-500 uppercase tracking-widest">
-            Scan for Portfolio
-          </h2>
+        <div className="flex flex-col items-center gap-3">
           <a
             href={PROFILE.portfolio}
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-white p-3 rounded-xl shadow-[0_0_20px_rgba(239,68,68,0.15)] hover:shadow-[0_0_28px_rgba(239,68,68,0.3)] transition"
+            className="bg-white p-3 rounded-xl"
           >
             <QRCodeSVG
               value={PROFILE.portfolio}
-              size={140}
+              size={136}
               bgColor="#ffffff"
-              fgColor="#111111"
+              fgColor="#07090E"
               level="M"
               includeMargin={false}
             />
@@ -214,23 +176,12 @@ export const Me = () => {
             href={PROFILE.portfolio}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 text-xs text-gray-500 hover:text-red-400 transition"
+            className="flex items-center gap-1.5 text-xs text-mist hover:text-ice transition"
           >
             {PROFILE.portfolio.replace("https://", "")}
             <FaExternalLinkAlt className="text-[10px]" />
           </a>
-        </motion.div>
-
-        {/* Footer */}
-        <motion.p
-          variants={fadeUp}
-          initial="hidden"
-          animate="visible"
-          custom={4}
-          className="text-xs text-gray-600 text-center mt-4"
-        >
-          Let's build something great together
-        </motion.p>
+        </div>
       </div>
     </div>
   );

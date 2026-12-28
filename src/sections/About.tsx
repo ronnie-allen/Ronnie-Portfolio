@@ -1,108 +1,94 @@
 import { motion } from "framer-motion";
+import { FaFilePdf, FaGithub, FaLinkedin } from "react-icons/fa";
+import CV from "../assets/Ronnie_A_Jeffrey_Jul_26.pdf";
 
 export const About = () => {
-  const containerVariants = {
-    hidden: {},
-    visible: { transition: { staggerChildren: 0.15 } },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
-  };
-
-  const statVariants = {
-    hidden: { opacity: 0, scale: 0.6 },
-    visible: (i: number) => ({
-      opacity: 1,
-      scale: 1,
-      transition: { duration: 0.5, delay: 0.8 + i * 0.1, ease: "easeOut" },
-    }),
-  };
-
-  const stats = [
-    { value: "8+", label: "Projects Completed" },
-    { value: "3+", label: "Years of Experience" },
-    { value: "30+", label: "Technologies Used" },
-    { value: "1", label: "Hackathon Winner" },
-  ];
-
   return (
-    <section className="min-h-screen py-20 px-4 sm:px-6 text-white flex items-center">
-      <div className="max-w-6xl mx-auto w-full">
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-4xl md:text-5xl font-bold text-red-500 mb-16 text-center"
-        >
-          About Me
-        </motion.h2>
+    <section className="w-full grid grid-cols-1 lg:grid-cols-12">
+      {/* Left Aurora Sidebar */}
+      <div className="lg:col-span-4 aurora-sidebar p-6 sm:p-10 lg:p-12 flex flex-col justify-between border-b lg:border-b-0 lg:border-r hairline">
+        <div className="space-y-4">
+          <span className="text-xs font-label text-ice/80">[Background]</span>
+          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-ice leading-snug">
+            &ldquo;Engineering reliable AI systems with clean product craft.&rdquo;
+          </h2>
+        </div>
 
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="space-y-6"
-        >
-          <div className="grid md:grid-cols-2 gap-6 md:gap-8">
-            <motion.div variants={itemVariants} className="relative p-6 rounded-xl bg-white/[0.03] border border-white/[0.06] border-l-red-500 border-l-2">
-              <p className="text-base sm:text-lg leading-relaxed text-gray-300">
-                I'm <strong className="text-white">Ronnie A Jeffrey</strong>, an AI & Data Science student
-                and full-stack developer from Coimbatore. I build <strong className="text-white">AI-driven applications</strong>,
-                full-stack web platforms, and mobile experiences that solve real problems.
-                My work spans from hackathon-winning patient monitoring systems to
-                automated blog-writing agents — always with clean code and thoughtful
-                design at the core.
-              </p>
-            </motion.div>
-
-            <motion.div variants={itemVariants} className="relative p-6 rounded-xl bg-white/[0.03] border border-white/[0.06] border-l-cyan-500 border-l-2">
-              <p className="text-base sm:text-lg leading-relaxed text-gray-300">
-                I'm currently pursuing my <strong className="text-white">B.Tech in AI & Data Science</strong>,
-                where I've built projects spanning <strong className="text-white">machine learning</strong>,
-                <strong className="text-white"> agentic AI</strong>, and <strong className="text-white">full-stack development</strong>.
-                I won the <strong className="text-white">Intel OneAPI Hackathon</strong> with a multi-modal
-                AI patient monitoring platform, and have since built tools like BlogRelay
-                (automated blog agent) and UNISCAN (face-recognition attendance system).
-              </p>
-            </motion.div>
-          </div>
-
-          <motion.div variants={itemVariants} className="relative p-6 rounded-xl bg-white/[0.03] border border-white/[0.06] max-w-4xl mx-auto">
-            <p className="text-base sm:text-lg leading-relaxed text-gray-300 text-center">
-              Outside of tech, I create — producing <strong className="text-white">Electronic Music</strong>,
-              editing <strong className="text-white">Cinematic Videos</strong>, and capturing
-              <strong className="text-white"> landscapes through photography</strong>.
-              I believe the best work lives where logic meets art — where a well-designed API
-              feels as satisfying as a perfectly mixed track. Whether it's architecting a system
-              or building a beat, I bring the same curiosity, patience, and attention to detail
-              to everything I make.
-            </p>
-          </motion.div>
-        </motion.div>
-
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="flex flex-wrap justify-center gap-6 sm:gap-10 mt-14"
-        >
-          {stats.map((stat, i) => (
-            <motion.div
-              key={stat.label}
-              custom={i}
-              variants={statVariants}
-              className="text-center"
+        <div className="pt-8 mt-8 border-t hairline space-y-3">
+          <p className="text-xs text-ice/80">
+            B.Tech in Artificial Intelligence &amp; Data Science · Karunya Institute of Technology and Sciences
+          </p>
+          <div className="flex flex-wrap items-center gap-3 pt-1">
+            <a
+              href={CV}
+              download
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-obsidian/70 hover:bg-obsidian border hairline text-xs font-medium text-ice transition-colors"
             >
-              <div className="text-3xl sm:text-4xl font-bold text-red-500">{stat.value}</div>
-              <div className="text-sm sm:text-base text-gray-400 mt-1">{stat.label}</div>
-            </motion.div>
-          ))}
-        </motion.div>
+              <FaFilePdf className="text-mint" />
+              <span>Resume</span>
+            </a>
+            <a
+              href="https://github.com/ronnie-allen"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-2 rounded-full bg-obsidian/50 border hairline text-ice/80 hover:text-ice transition-colors"
+              aria-label="GitHub"
+            >
+              <FaGithub size={15} />
+            </a>
+            <a
+              href="https://www.linkedin.com/in/ronnie-a-jeffrey/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-2 rounded-full bg-obsidian/50 border hairline text-ice/80 hover:text-ice transition-colors"
+              aria-label="LinkedIn"
+            >
+              <FaLinkedin size={15} />
+            </a>
+          </div>
+        </div>
       </div>
+
+      {/* Right Main Editorial Content */}
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.45 }}
+        className="lg:col-span-8 bg-panel p-6 sm:p-10 lg:p-14 flex flex-col justify-between gap-8"
+      >
+        <div className="space-y-4 max-w-3xl">
+          <h3 className="text-3xl sm:text-4xl font-semibold tracking-[-0.02em] text-ice">
+            About Me
+          </h3>
+          <p className="text-base text-ice/85 leading-relaxed">
+            I build full-stack web platforms, multi-agent AI pipelines, and cross-platform mobile
+            apps. From winning the Intel OneAPI Hackathon with an AI hospital patient monitoring
+            system to shipping financial SaaS and cybersecurity ML tools during internships, I focus
+            on software that solves real operational problems.
+          </p>
+          <p className="text-sm sm:text-base text-mist leading-relaxed">
+            Outside engineering, I direct choir harmonies, produce electronic music, edit cinematic
+            videos, and mentor peers through the university AI Club.
+          </p>
+        </div>
+
+        {/* Clean Hairline Metrics Row */}
+        <div className="grid grid-cols-3 border-t hairline pt-6 gap-4">
+          <div>
+            <p className="text-2xl sm:text-3xl font-semibold text-ice">8+</p>
+            <p className="text-xs text-mist mt-1">Shipped Projects</p>
+          </div>
+          <div>
+            <p className="text-2xl sm:text-3xl font-semibold text-ice">3+ yrs</p>
+            <p className="text-xs text-mist mt-1">Building Software</p>
+          </div>
+          <div>
+            <p className="text-2xl sm:text-3xl font-semibold text-ice">5</p>
+            <p className="text-xs text-mist mt-1">Industry Internships</p>
+          </div>
+        </div>
+      </motion.div>
     </section>
   );
 };
