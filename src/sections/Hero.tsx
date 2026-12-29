@@ -107,7 +107,7 @@ export const Hero = () => {
             </span>
           </div>
 
-          <div className="relative flex-grow min-h-[300px] sm:min-h-[380px] rounded-xl overflow-hidden bg-obsidian border hairline">
+          <div className="relative flex-grow min-h-[240px] sm:min-h-[360px] rounded-xl overflow-hidden bg-obsidian border hairline">
             <div
               aria-hidden="true"
               className="absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(36,71,255,0.28),transparent_68%)]"
@@ -115,6 +115,7 @@ export const Hero = () => {
             <img
               src={RonPic}
               alt="Ronnie A Jeffrey"
+              fetchPriority="high"
               className="relative z-10 w-full h-full object-cover object-top saturate-[0.88] contrast-[1.04]"
             />
             <div

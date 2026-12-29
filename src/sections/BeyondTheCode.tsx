@@ -33,7 +33,7 @@ const stories: Story[] = [
     title: "Choir & Harmonies",
     description:
       "Leading choir training sessions—teaching vocal arrangement, building harmonies, and live performance.",
-    photos: ["/music-1.jpg", "/music-2.jpg", "/music-3.jpg", "/music-4.jpg"],
+    photos: ["/music-1.jpg", "/music-2.jpg", "/music-4.jpg"],
   },
   {
     id: "recognition",

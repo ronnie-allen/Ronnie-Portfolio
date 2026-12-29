@@ -53,7 +53,7 @@ export const TechCarousel = () => {
                 {group.title}
               </h3>
 
-              <ul className="space-y-2.5">
+              <ul className="grid grid-cols-2 sm:grid-cols-1 gap-x-4 gap-y-2.5">
                 {items.map((skill) => (
                   <li
                     key={skill.name}

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import Lenis from "lenis";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
@@ -11,10 +11,15 @@ import { About } from "./sections/About";
 import { BeyondTheCode } from "./sections/BeyondTheCode";
 import { Experience } from "./sections/Experience";
 import Navbar from "./sections/Navbar";
-import { CommandPalette } from "./components/CommandPalette";
-import { Me } from "./pages/Me";
-import { NotFound } from "./pages/NotFound";
 import { ErrorBoundary } from "./components/ErrorBoundary";
+
+const CommandPalette = lazy(() =>
+  import("./components/CommandPalette").then((m) => ({ default: m.CommandPalette }))
+);
+const Me = lazy(() => import("./pages/Me").then((m) => ({ default: m.Me })));
+const NotFound = lazy(() =>
+  import("./pages/NotFound").then((m) => ({ default: m.NotFound }))
+);
 
 function Portfolio() {
   const [commandOpen, setCommandOpen] = useState(false);
@@ -29,7 +34,8 @@ function Portfolio() {
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    if (prefersReducedMotion) return;
+    const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
+    if (prefersReducedMotion || isTouchDevice) return;
 
     const lenis = new Lenis({
       duration: 1.05,
@@ -69,7 +75,11 @@ function Portfolio() {
       />
 
       <Navbar onOpenCommand={() => setCommandOpen(true)} />
-      <CommandPalette open={commandOpen} onClose={() => setCommandOpen(false)} />
+      {commandOpen && (
+        <Suspense fallback={null}>
+          <CommandPalette open={commandOpen} onClose={() => setCommandOpen(false)} />
+        </Suspense>
+      )}
 
       <main className="relative z-10 w-full">
         <ErrorBoundary><Hero /></ErrorBoundary>
@@ -78,22 +88,22 @@ function Portfolio() {
           <ErrorBoundary><About /></ErrorBoundary>
         </div>
 
-        <div id="projects" className="scroll-mt-16 border-t hairline">
-          <ErrorBoundary><Projects /></ErrorBoundary>
-        </div>
-
         <div id="experience" className="scroll-mt-16 border-t hairline">
           <ErrorBoundary><Experience /></ErrorBoundary>
-        </div>
-
-        <div id="skills" className="scroll-mt-16 border-t hairline">
-          <ErrorBoundary><TechCarousel /></ErrorBoundary>
         </div>
 
         <div id="beyond-code" className="scroll-mt-16 border-t hairline">
           <ErrorBoundary><BeyondTheCode /></ErrorBoundary>
         </div>
 
+        <div id="projects" className="scroll-mt-16 border-t hairline">
+          <ErrorBoundary><Projects /></ErrorBoundary>
+        </div>
+
+        <div id="skills" className="scroll-mt-16 border-t hairline">
+          <ErrorBoundary><TechCarousel /></ErrorBoundary>
+        </div>
+        
         <div id="contact" className="scroll-mt-16 border-t hairline">
           <ErrorBoundary><Contact /></ErrorBoundary>
         </div>
@@ -109,11 +119,13 @@ function Portfolio() {
 function App() {
   return (
     <Router>
-      <Routes>
-        <Route path="/" element={<Portfolio />} />
-        <Route path="/me" element={<Me />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
+      <Suspense fallback={<div className="min-h-screen bg-obsidian" />}>
+        <Routes>
+          <Route path="/" element={<Portfolio />} />
+          <Route path="/me" element={<Me />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Suspense>
     </Router>
   );
 }

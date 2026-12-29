@@ -136,6 +136,18 @@
   will-change: transform;
 }
 
+@media (max-width: 767px) {
+  .aurora-panel::after,
+  .aurora-sidebar::after {
+    display: none;
+  }
+
+  .aurora-panel::before,
+  .aurora-sidebar::before {
+    animation-duration: 18s;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .aurora-panel::before,
   .aurora-panel::after,

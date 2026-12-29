@@ -163,7 +163,7 @@ export const Footer = () => {
         {/* Bottom Horizon Cutout Bar */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-5 sm:h-7 bg-gradient-to-t from-obsidian via-obsidian/95 to-obsidian/80 border-t border-white/[0.12] shadow-[0_-10px_28px_rgba(0,0,0,0.85)]"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-2 sm:h-6 bg-gradient-to-t from-obsidian via-obsidian/95 to-obsidian/80 border-t border-white/[0.12] shadow-[0_-10px_28px_rgba(0,0,0,0.85)]"
         />
       </div>
     </footer>
